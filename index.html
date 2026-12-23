@@ -79,12 +79,35 @@ details{border-top:2px solid var(--ink)}details:last-child{border-bottom:2px sol
 .act button{font:700 17px/1.2 Figtree,"Avenir Next",sans-serif;color:#fff;background:none;border:2px solid #fff;border-radius:99px;min-height:50px;padding:10px 22px;cursor:pointer}.act button:hover{background:#fff;color:var(--ink)}
 .note{background:#fff;color:var(--ink);padding:28px clamp(20px,3vw,36px) 30px}.note pre{font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;margin:14px 0 0}
 #copied{min-height:1.55em;font-weight:700}
-footer{background:var(--deep);color:#fff;padding:0 max(5vw,18px) 34px;font-size:15px}footer p{max-width:none;border-top:1px solid #fff6;padding-top:20px}
+footer{background:var(--deep);color:#fff;padding:0 max(5vw,18px) 34px;font-size:15px}footer p{max-width:none;border-top:1px solid #fff6;padding-top:20px}footer .ga{border:0;padding-top:8px}
 footer :focus-visible,.proof :focus-visible,.start :focus-visible{outline-color:#fff}
 @media(max-width:860px){.stage,.asks,.get,.qa .in,.start .in{grid-template-columns:minmax(0,1fr)}.proof .in{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){nav a:not(.name){display:none}.dan{grid-template-columns:minmax(0,1fr)}.dan img{max-width:220px}.menu li{grid-template-columns:minmax(0,1fr)}.cost{text-align:left;grid-row:2}.menu li .btn{justify-self:start;margin-top:10px}.say p{font-size:18px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.plate g.food{transition:none}}
-</style></head><body>
+</style><script>
+// Google Analytics: counts visits and a few clicks. Live site only, ad features off. Never sends what a visitor writes.
+if (/^(www\.)?paperplatesoftware\.com$/.test(location.hostname)) {
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-PB41VKSE37', {allow_google_signals: false, allow_ad_personalization_signals: false});
+  var ga = document.createElement('script');
+  ga.async = true;
+  ga.src = 'https://www.googletagmanager.com/gtag/js?id=G-PB41VKSE37';
+  document.head.appendChild(ga);
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest('a'), q = e.target.closest('summary');
+    if (a && a.protocol === 'mailto:') gtag('event', 'email_click', {method: a.id === 'mail' ? 'button' : 'address'});
+    else if (e.target.closest('#copy')) gtag('event', 'email_click', {method: 'copy'});
+    else if (a && a.getAttribute('href') === '#start') gtag('event', 'plate_check_click', {place: a.closest('#menu') ? 'menu' : 'top'});
+    else if (q && !q.parentElement.open) gtag('event', 'question_open', {question: q.textContent});
+  });
+  document.addEventListener('change', function (e) {
+    if (e.target.closest('#picks')) gtag('event', 'plate_pick', {item: e.target.id.slice(2), picked: e.target.checked ? 'yes' : 'no'});
+  });
+}
+</script>
+</head><body>
 
 <header class="hero"><div class="in">
 <nav aria-label="Main"><a class="name" href="#top" id="top"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#fff"/><circle cx="20" cy="20" r="16" fill="none" stroke="#c9ccce" stroke-width="4" stroke-dasharray="1.6 1.75"/><circle cx="20" cy="20" r="12" fill="#fff" stroke="#c9ccce"/></svg>Paper Plate Software</a>
@@ -149,7 +172,7 @@ footer :focus-visible,.proof :focus-visible,.start :focus-visible{outline-color:
 I built an app with AI and want a plate check.</pre></div>
 </div></section>
 </main>
-<footer><div class="in"><p>Paper Plate Software is a service of <a href="https://iapcsolutions.com/">Iowa PC Solutions</a> in Ankeny, Iowa.</p></div></footer>
+<footer><div class="in"><p>Paper Plate Software is a service of <a href="https://iapcsolutions.com/">Iowa PC Solutions</a> in Ankeny, Iowa.</p><p class="ga">I use Google Analytics to see how many people visit and what they click. It uses cookies. <a href="https://policies.google.com/technologies/partner-sites">How Google uses this data</a></p></div></footer>
 
 <script>{
 const $=i=>document.getElementById(i), NS='http://www.w3.org/2000/svg';
