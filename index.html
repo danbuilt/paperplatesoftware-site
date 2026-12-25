@@ -81,7 +81,14 @@ details{border-top:2px solid var(--ink)}details:last-child{border-bottom:2px sol
 #copied{min-height:1.55em;font-weight:700}
 footer{background:var(--deep);color:#fff;padding:0 max(5vw,18px) 34px;font-size:15px}footer p{max-width:none;border-top:1px solid #fff6;padding-top:20px}footer .ga{border:0;padding-top:8px}
 footer :focus-visible,.proof :focus-visible,.start :focus-visible{outline-color:#fff}
-@media(max-width:860px){.stage,.asks,.get,.qa .in,.start .in{grid-template-columns:minmax(0,1fr)}.proof .in{grid-template-columns:minmax(0,1fr)}}
+.try{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:36px 64px;align-items:start}
+.try ol{padding-left:1.3em;margin:22px 0 0}.try li{padding:0 0 12px 6px}.try li::marker{font-family:Caprasimo,Georgia,serif;color:var(--cran)}.try h2+p{margin-top:16px}
+.ask{background:var(--must);padding:30px clamp(20px,3vw,36px) 32px}.ask h3{font-size:clamp(24px,2.6vw,30px)}.ask p{margin-top:10px}.ask label{display:block;font-weight:700;margin:18px 0 6px}
+.ask input{width:100%;min-height:50px;padding:10px 14px;border:2px solid var(--ink);border-radius:0;background:#fff;color:var(--ink);font:400 17px/1.3 Figtree,"Avenir Next",sans-serif}
+.ask button{border:0;font:700 17px/1.2 Figtree,"Avenir Next",sans-serif;cursor:pointer;margin-top:20px}.ask small{display:block;font-size:15px;line-height:1.45;margin-top:14px}.ask [hidden]{display:none}
+.hero .alt{display:inline-block;margin-left:22px;padding:12px 0;font-weight:700;text-underline-offset:5px}
+@media(max-width:480px){.hero .alt{margin:6px 0 0;display:table}}
+@media(max-width:860px){.try,.stage,.asks,.get,.qa .in,.start .in{grid-template-columns:minmax(0,1fr)}.proof .in{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){nav a:not(.name){display:none}.dan{grid-template-columns:minmax(0,1fr)}.dan img{max-width:220px}.menu li{grid-template-columns:minmax(0,1fr)}.cost{text-align:left;grid-row:2}.menu li .btn{justify-self:start;margin-top:10px}.say p{font-size:18px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.plate g.food{transition:none}}
 </style><script>
@@ -100,6 +107,7 @@ if (/^(www\.)?paperplatesoftware\.com$/.test(location.hostname)) {
     if (a && a.protocol === 'mailto:') gtag('event', 'email_click', {method: a.id === 'mail' ? 'button' : 'address'});
     else if (e.target.closest('#copy')) gtag('event', 'email_click', {method: 'copy'});
     else if (a && a.getAttribute('href') === '#start') gtag('event', 'plate_check_click', {place: a.closest('#menu') ? 'menu' : 'top'});
+    else if (a && a.getAttribute('href') === '#test') gtag('event', 'free_test_click', {place: a.closest('nav') ? 'nav' : 'top'});
     else if (q && !q.parentElement.open) gtag('event', 'question_open', {question: q.textContent});
   });
   document.addEventListener('change', function (e) {
@@ -111,11 +119,11 @@ if (/^(www\.)?paperplatesoftware\.com$/.test(location.hostname)) {
 
 <header class="hero"><div class="in">
 <nav aria-label="Main"><a class="name" href="#top" id="top"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#fff"/><circle cx="20" cy="20" r="16" fill="none" stroke="#c9ccce" stroke-width="4" stroke-dasharray="1.6 1.75"/><circle cx="20" cy="20" r="12" fill="#fff" stroke="#c9ccce"/></svg>Paper Plate Software</a>
-<a href="#check">What I check</a><a href="#menu">Prices</a><a href="#dan">Who's Dan?</a></nav>
+<a href="#test">Free test</a><a href="#check">What I check</a><a href="#menu">Prices</a><a href="#dan">Who's Dan?</a></nav>
 <div class="stage">
 <div class="say"><h1>Don’t serve Thanksgiving dinner on a paper plate.</h1>
 <p>You built an app with AI, and it works. Before people trust it with their money or private details, let an experienced developer check what it can hold.</p>
-<a class="btn" href="#start">Get a plate check</a></div>
+<a class="btn" href="#test">Test it yourself, free</a><a class="alt" href="#start">Get a plate check</a></div>
 <div class="plate"><svg id="scene" viewBox="0 0 760 400" role="img" aria-label="A paper plate that bends as more food is added"></svg>
 <fieldset><legend>What’s on your plate?</legend><div class="picks" id="picks"></div></fieldset>
 <output id="verdict"></output></div>
@@ -134,6 +142,17 @@ if (/^(www\.)?paperplatesoftware\.com$/.test(location.hostname)) {
 </ul></div></section>
 
 <section class="band proof"><div class="in"><b>91%</b><div><p>of 200 AI-built apps already online had at least one security hole.</p><small>From a 2026 study, <a href="https://arxiv.org/abs/2606.23130">Understanding the (In)Security of Vibe-Coded Applications</a>. The apps were open source, made with Claude Code or Lovable. About two in three of the holes were rated high or critical.</small></div></div></section>
+
+<section class="band" id="test"><div class="in try">
+<div><h2>Test it yourself first</h2><p>This is the first of my five checks. You need two email addresses, and you don’t need to read code.</p>
+<ol><li><b>Sign up twice.</b> Use a private browser window for the second person.</li><li><b>As the first person, create something.</b> A booking, an order, a note. Open it and copy its web address.</li><li><b>As the second person, paste that address.</b></li></ol>
+<p style="margin-top:6px"><b>If you can see the first person’s record, don’t launch yet.</b> Anyone who signs up may be able to read your customers’ information the same way.</p><p style="margin-top:12px">If every page of your app has the same web address, this test can’t tell you anything. Only test an app that’s yours.</p></div>
+<div class="ask"><form id="signup" action="https://app.kit.com/forms/10380928/subscriptions" method="post"><h3>Get the other four tests</h3><p>A free two-page PDF, with words to paste into your AI tool when a test fails.</p>
+<label for="email">Your email</label><input id="email" name="email_address" type="email" autocomplete="email" required>
+<label for="built">What did you build? (optional)</label><input id="built" name="fields[built]" type="text" maxlength="200">
+<button class="btn">Send me the tests</button><p id="oops" role="alert" hidden><b>That didn’t go through.</b> Try again, or write to dan@paperplatesoftware.com and I’ll send them myself.</p><small>You’ll also get an occasional email from me about launching AI-built apps. Unsubscribe any time. <a href="https://kit.com/" rel="nofollow noopener">Built with Kit</a></small></form>
+<div id="done" tabindex="-1" hidden><h3>Check your email</h3><p>I just sent you an email from dan@paperplatesoftware.com. Click the button in it to get the PDF. If it doesn’t show up in a few minutes, look in your spam folder.</p></div></div>
+</div></section>
 
 <section class="band" style="background:var(--foil)"><div class="in get">
 <div><h2>You get a plain answer: launch, or fix this first</h2>
@@ -172,7 +191,7 @@ if (/^(www\.)?paperplatesoftware\.com$/.test(location.hostname)) {
 I built an app with AI and want a plate check.</pre></div>
 </div></section>
 </main>
-<footer><div class="in"><p>Paper Plate Software is a service of <a href="https://iapcsolutions.com/">Iowa PC Solutions</a> in Ankeny, Iowa.</p><p class="ga">I use Google Analytics to see how many people visit and what they click. It uses cookies. <a href="https://policies.google.com/technologies/partner-sites">How Google uses this data</a></p></div></footer>
+<footer><div class="in"><p>Paper Plate Software is a service of <a href="https://iapcsolutions.com/">Iowa PC Solutions</a> in Ankeny, Iowa.</p><p class="ga">I use Google Analytics to see how many people visit and what they click. It uses cookies. <a href="https://policies.google.com/technologies/partner-sites">How Google uses this data</a></p><p class="ga">If you ask for the free tests, Kit stores your email address and sends my emails for me.</p></div></footer>
 
 <script>{
 const $=i=>document.getElementById(i), NS='http://www.w3.org/2000/svg';
@@ -215,5 +234,18 @@ function go(anim){
  const t0=performance.now();const step=t=>{const k=Math.min(1,(t-t0)/650),e=1-Math.exp(-6*k)*Math.cos(9*k);sag=k<1?from+(to-from)*e:to;draw(sag);if(k<1)raf=requestAnimationFrame(step)};raf=requestAnimationFrame(step);
 }
 $('picks').addEventListener('change',()=>{go(true);write()});go(false);write();
+}</script>
+<script>{
+const f=document.getElementById('signup'),done=document.getElementById('done'),oops=document.getElementById('oops'),b=f.querySelector('button');
+f.addEventListener('submit',async e=>{
+ e.preventDefault();b.disabled=true;oops.hidden=true;
+ try{
+  const r=await fetch(f.action,{method:'POST',body:new FormData(f),headers:{Accept:'application/json'}}),j=await r.json();
+  if(!r.ok||j.status!=='success')throw 0;
+  f.hidden=true;done.hidden=false;done.focus();
+  if(window.gtag)gtag('event','free_test_signup');
+ }catch{oops.hidden=false}
+ b.disabled=false;
+});
 }</script>
 </body></html>
